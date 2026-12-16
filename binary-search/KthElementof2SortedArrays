@@ -1,0 +1,33 @@
+class Solution {
+    public int kthElement(int a[], int b[], int k) {
+        
+        int []smaller= a.length<=b.length? a:b;
+        int []larger = a.length>b.length ? a:b;
+        
+        int lo=Math.max(0, k - larger.length);
+        int hi=Math.min(k, smaller.length);
+        
+        while(lo<=hi){
+            int midX = lo+(hi-lo)/2;
+            int midY = k-midX;
+            
+            int l1= midX==0? Integer.MIN_VALUE : smaller[midX-1];
+            int r1= midX==smaller.length? Integer.MAX_VALUE :smaller[midX]; 
+            
+            int l2= midY==0? Integer.MIN_VALUE : larger[midY-1];
+            int r2= midY==larger.length? Integer.MAX_VALUE :larger[midY];
+            
+            if(l1<=r2 && l2<=r1){
+                return Math.max(l1,l2);
+            }
+            else if(l1>r2){
+                hi=midX-1;
+            }
+            else{
+                lo=midX+1;
+            }
+        }
+        return 0;
+        
+    }
+}
