@@ -7,13 +7,15 @@ class Solution {
         for(int i=0;i<nums.length;i++){
             if(nums[i]==0){
                 sum+= -1;
-            }else{
+            }
+            else{
                 sum+= 1;
             }
 
             if(map.containsKey(sum)){
                 len= Math.max(len,i-map.get(sum));
-            }else{
+            }
+            else{
                 map.put(sum,i);
             }
         }
