@@ -1,0 +1,24 @@
+class Solution {
+    public int maximumSum(int[] nums) {
+        HashMap<Integer,Integer> map= new HashMap<>();
+        int maxSum=-1;
+        
+        for(int num :nums){
+            int temp = num;
+            int sum = 0;
+
+            while (temp > 0) {
+                sum += temp % 10;
+                temp /= 10;
+            }
+            if(map.containsKey(sum)){
+                maxSum= Math.max(maxSum,num+map.get(sum));
+                map.put(sum, Math.max(num, map.get(sum)));
+            }
+            else{
+                map.put(sum,num);
+            }
+        }
+        return maxSum;
+    }
+}
