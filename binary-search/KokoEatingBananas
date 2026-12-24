@@ -3,7 +3,6 @@ class Solution {
         
         int lo=1;
         int hi=0;
-
         for(int num :arr){
             hi=Math.max(num,hi);
         }
