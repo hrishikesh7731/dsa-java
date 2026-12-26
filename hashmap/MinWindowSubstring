@@ -1,0 +1,63 @@
+import java.util.*;
+
+class Solution {
+    public String minWindow(String s, String t) {
+        HashMap<Character, Integer> maps = new HashMap<>();
+        HashMap<Character, Integer> mapt = new HashMap<>();
+
+        int left = 0;
+        int min = Integer.MAX_VALUE;
+        String result = "";
+
+        if (t.isEmpty()) return "";
+
+        for (int i = 0; i < t.length(); i++) {
+            char ch = t.charAt(i);
+            mapt.put(ch, mapt.getOrDefault(ch, 0) + 1);
+        }
+
+        for (int right = 0; right < s.length(); right++) {
+
+            char ch = s.charAt(right);
+            maps.put(ch, maps.getOrDefault(ch, 0) + 1);
+
+            while (isValid(maps, mapt)) {
+
+                if (right - left + 1 < min) {
+                    min = right - left + 1;
+                    result = s.substring(left, right + 1);
+                }
+
+                char c = s.charAt(left);
+                maps.put(c, maps.get(c) - 1);
+                left++;
+            }
+        }
+
+        return result;
+    }
+
+    private boolean isValid(HashMap<Character, Integer> maps,
+                            HashMap<Character, Integer> mapt) {
+
+        for (char ch : mapt.keySet()) {
+            if (maps.getOrDefault(ch, 0) < mapt.get(ch)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.next();
+        String t = sc.next();
+
+        Solution obj = new Solution();
+        System.out.print(obj.minWindow(s, t));
+    }
+}
