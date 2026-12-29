@@ -1,0 +1,17 @@
+class Solution {
+    boolean isPalindrome(String s) {
+        return check(s,0,s.length()-1);
+         
+    }
+    
+    boolean check(String s,int l,int r){
+        if(l>=r){
+            return true;
+        }
+        if(s.charAt(l)!=s.charAt(r)){
+            return false;
+        }
+        return check(s,l+1,r-1);
+    }
+    
+}
